@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>وِجهتي (Wijhati) — منصة الإرشاد الأكاديمي والمهني الموثوقة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #070e1a;
+      --bg-card: rgba(15, 29, 54, 0.92);
+      --bg-card-soft: rgba(9, 18, 34, 0.72);
+      --gold: #f5b727;
+      --gold-soft: rgba(245, 183, 39, 0.14);
+      --gold-border: rgba(245, 183, 39, 0.36);
+      --text: #f8fafc;
+      --muted: #b4c2d8;
+      --border: rgba(255, 255, 255, 0.1);
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow: 0 18px 42px rgba(0, 0, 0, 0.38);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top right, #16315e 0%, var(--bg-dark) 58%, #040811 100%);
+      color: var(--text);
+      line-height: 1.72;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 14, 26, 0.88);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 74px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-logo-img {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid var(--gold-border);
+      display: none;
+    }
+
+    .brand-logo-img.loaded {
+      display: block;
+    }
+
+    .brand-fallback {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold), #e09900);
+      color: var(--bg-dark);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.25rem;
+    }
+
+    .brand-fallback.hidden {
+      display: none;
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 1.12rem;
+      line-height: 1.2;
+    }
+
+    .brand span {
+      font-size: 0.78rem;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 10px;
+      transition: 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.94rem;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 20px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #e29c05);
+      color: var(--bg-dark);
+      box-shadow: 0 10px 24px rgba(245, 183, 39, 0.25);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold-border);
+      background: var(--gold-soft);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 48px 0 30px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 3.8vw, 2.7rem);
+      font-weight: 800;
+      line-height: 1.28;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 820px;
+      margin-bottom: 22px;
+    }
+
+    section {
+      padding: 38px 0;
+    }
+
+    .section-head {
+      margin-bottom: 20px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.38rem, 2.5vw, 1.85rem);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-gold {
+      border-color: var(--gold-border);
+    }
+
+    /* Progressive Quiz */
+    .stage-pill {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .q-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .options-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: right;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .prob-row {
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .prob-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .prob-score {
+      font-weight: 800;
+      color: var(--gold);
+      font-size: 1.05rem;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), #ffd36b);
+    }
+
+    /* Encyclopedia & Filters */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .f-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .f-btn.active,
+    .f-btn:hover {
+      background: var(--gold);
+      color: var(--bg-dark);
+      border-color: var(--gold);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .meta-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+
+    .status-unverified {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #fbbf24;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .status-verified {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #4ade80;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .sub-text {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--text);
+    }
+
+    .sub-text strong {
+      color: var(--gold);
+    }
+
+    /* Weighted Calculator */
+    .inputs-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(7, 14, 26, 0.85);
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.96rem;
+    }
+
+    .calc-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+    }
+
+    .calc-num {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    /* Team */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+    }
+
+    .team-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: center;
+    }
+
+    .team-card strong {
+      display: block;
+      font-size: 1.05rem;
+    }
+
+    .team-card span {
+      font-size: 0.84rem;
+      color: var(--gold);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 15, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 700px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #0d1b32;
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .info-block {
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .info-block h4 {
+      color: var(--gold);
+      font-size: 0.95rem;
+      margin-bottom: 5px;
+    }
+
+    .info-block p {
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0 38px;
+      margin-top: 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">
+        <img src="logo.png" alt="شعار وِجهتي" class="brand-logo-img" id="brandLogoImg" />
+        <div class="brand-fallback" id="brandFallback">و</div>
+        <div>
+          <strong>وِجهتي | Wijhati</strong>
+          <span>إرشاد أكاديمي ومهني موثق</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#quiz" class="nav-link">الاختبار التدرّجي</a>
+        <a href="#encyclopedia" class="nav-link">الموسوعة والمسارات</a>
+        <a href="#calc" class="nav-link">حاسبة الموزونة</a>
+        <a href="#team" class="nav-link">الفريق</a>
+      </nav>
+      <a href="#quiz" class="btn btn-gold">ابدأ الاختبار</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="badge">منع 100% للمعلومات غير المؤكدة • اختبار تدرّجي واحتمالات مرتبة</div>
+        <h1>اختر مسارك بوضوح و<span>معلومات مؤكدة فقط</span></h1>
+        <p>
+          منصة <strong>وِجهتي</strong> تجمع بين اختبار ميول يتدرّج من العام إلى الخاص لحساب نسب واحتمالات التوافق وترتيبها من الأعلى إلى الأقل، وموسوعة منظمة للتخصصات الرئيسية والفرعية، والجامعات (الحكومية والأهلية)، والكليات العسكرية، والكليات التقنية والصناعية، والمعاهد والمسارات — مع التزام صارم بعدم إدراج أي نسبة أو معلومة غير مؤكدة رسمياً.
+        </p>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <a href="#quiz" class="btn btn-gold">ابدأ اختبار الميول التدرّجي</a>
+          <a href="#encyclopedia" class="btn btn-outline">تصفح الموسوعة والجهات</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Progressive Quiz -->
+    <section id="quiz">
+      <div class="container">
+        <div class="section-head">
+          <h2>اختبار الميول التدرّجي وحساب الاحتمالات (من العام إلى الخاص)</h2>
+          <p>يبدأ السؤال الأول بتحديد المسار أو الإطار العام، ثم ينتقل إلى أسئلة أضيق حسب اختيارك لترتيب النتائج من الأعلى نسبة إلى الأقل.</p>
+        </div>
+        <div class="panel panel-gold" id="quizContainer"></div>
+      </div>
+    </section>
+
+    <!-- Encyclopedia -->
+    <section id="encyclopedia">
+      <div class="container">
+        <div class="section-head">
+          <h2>موسوعة التخصصات، التخصصات الفرعية، والجهات التعليمية والعسكرية والتقنية</h2>
+          <p>أي حقل يخص الدرجات الموزونة أو الاختبارات المؤهلة يُعرض فقط عند اعتماده رسمياً؛ وغير المعتمد يظهر كـ «بانتظار اعتماد البيانات الرسمية المؤكدة» دون أي رقم تخميني.</p>
+        </div>
+
+        <div class="filter-bar" id="filterBar"></div>
+        <div class="cards-grid" id="cardsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Weighted Score Calculator -->
+    <section id="calc">
+      <div class="container">
+        <div class="section-head">
+          <h2>حاسبة النسبة الموزونة (حسب الأوزان التي تدخلها)</h2>
+          <p>أدخل درجاتك وأوزان المسار أو الجهة المعتمدة لحساب نسبتك الموزونة بدقة.</p>
+        </div>
+        <div class="panel">
+          <div class="inputs-3">
+            <div class="field">
+              <label for="inQudrat">القدرات (%)</label>
+              <input type="number" id="inQudrat" min="0" max="100" step="0.01" value="85" />
+            </div>
+            <div class="field">
+              <label for="inTahsili">التحصيلي (%)</label>
+              <input type="number" id="inTahsili" min="0" max="100" step="0.01" value="85" />
+            </div>
+            <div class="field">
+              <label for="inSchool">المدرسة (%)</label>
+              <input type="number" id="inSchool" min="0" max="100" step="0.01" value="95" />
+            </div>
+          </div>
+
+          <div class="inputs-3">
+            <div class="field">
+              <label for="wQudrat">وزن القدرات (%)</label>
+              <input type="number" id="wQudrat" min="0" max="100" step="1" value="30" />
+            </div>
+            <div class="field">
+              <label for="wTahsili">وزن التحصيلي (%)</label>
+              <input type="number" id="wTahsili" min="0" max="100" step="1" value="40" />
+            </div>
+            <div class="field">
+              <label for="wSchool">وزن المدرسة (%)</label>
+              <input type="number" id="wSchool" min="0" max="100" step="1" value="30" />
+            </div>
+          </div>
+
+          <div class="calc-box">
+            <div>
+              <div style="font-size: 0.85rem; color: var(--muted);">النسبة الموزونة المحسوبة</div>
+              <div class="calc-num" id="calcResult">88.00%</div>
+              <div id="calcStatus" style="font-size: 0.84rem; color: var(--muted);">مجموع الأوزان: 100%</div>
+            </div>
+            <button class="btn btn-gold" id="recalcBtn">تحديث النتيجة</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section id="team">
+      <div class="container">
+        <div class="section-head">
+          <h2>فريق مشروع وِجهتي</h2>
+        </div>
+        <div class="team-grid">
+          <div class="team-card"><strong>أنس</strong><span>فريق وِجهتي</span></div>
+          <div class="team-card"><strong>منصور</strong><span>فريق وِجهتي</span></div>
+          <div class="team-card"><strong>زهير</strong><span>فريق وِجهتي</span></div>
+          <div class="team-card"><strong>محمد</strong><span>فريق وِجهتي</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="detailModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <div class="modal-top">
+        <div>
+          <span class="tag" id="mCategory"></span>
+          <h3 id="mTitle" style="font-size: 1.3rem; margin-top: 6px;"></h3>
+        </div>
+        <button class="close-btn" id="closeModalBtn" aria-label="إغلاق">✕</button>
+      </div>
+
+      <div class="info-block">
+        <h4>نبذة تعريفية</h4>
+        <p id="mOverview"></p>
+      </div>
+
+      <div class="info-block">
+        <h4>التخصصات الفرعية / المسارات المرتبطة</h4>
+        <p id="mSubtracks"></p>
+      </div>
+
+      <div class="info-block">
+        <h4>يوم في حياة المتخصص / طبيعة العمل</h4>
+        <p id="mDayInLife"></p>
+      </div>
+
+      <div class="info-block">
+        <h4>الدرجات الموزونة والاختبارات المؤهلة والدرجات المهمة</h4>
+        <p id="mRequirements"></p>
+      </div>
+
+      <div class="info-block">
+        <h4>حالة التحقق والمرجع الرسمي</h4>
+        <p id="mVerification"></p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <strong>وِجهتي (Wijhati)</strong> — منصة إرشاد أكاديمي ومهني • أنس، منصور، زهير، ومحمد
+    </div>
+  </footer>
+
+  <script>
+    // تحميل شعار المشروع logo.png إذا وُجد بجانب index.html وإلا إبقاء الشعار الرمزي البديل
+    const logoImg = document.getElementById("brandLogoImg");
+    const logoFallback = document.getElementById("brandFallback");
+    logoImg.addEventListener("load", () => {
+      logoImg.classList.add("loaded");
+      logoFallback.classList.add("hidden");
+    });
+    logoImg.addEventListener("error", () => {
+      logoImg.classList.remove("loaded");
+      logoFallback.classList.remove("hidden");
+    });
+
+    const categories = [
+      "الكل",
+      "الجامعات (حكومية وأهلية)",
+      "التخصصات والفرعيات",
+      "الكليات العسكرية",
+      "الكليات التقنية والصناعية",
+      "المعاهد والمسارات"
+    ];
+
+    // ملاحظة: أي حقل نسبة موزونة أو درجة قبول غير مُدخَل ومؤكد رسمياً يُترك فارغاً (null) ليُعرض بشكل صريح أنه بانتظار الاعتماد الرسمي دون أي رقم عشوائي.
+    const encyclopediaItems = [
+      {
+        id: "uni-public-private",
+        category: "الجامعات (حكومية وأهلية)",
+        title: "الجامعات السعودية الحكومية والأهلية",
+        verified: false,
+        sourceNote: "يُربط مباشرة بالبيانات واللوائح الرسمية لكل جامعة ومنصة القبول المعتمدة بعد التدقيق.",
+        overview: "مؤسسات تعليم عالٍ تقدم برامج البكالوريوس والدراسات العليا في مختلف الكليات والتخصصات العلمية والإنسانية والصحية والهندسية والإدارية.",
+        subtracks: ["الكليات الصحية والطبية", "الكليات الهندسية والحاسبية", "كليات العلوم", "كليات إدارة الأعمال والاقتصاد", "كليات القانون والآداب والتربية والتصاميم"],
+        dayInLife: "تختلف تفاصيل اليوم حسب الكلية والتخصص بين محاضرات، معامل، مشاريع تطبيقية، تدريب عملي أو سريري، وبحوث.",
+        weightedScore: null,
+        qualifyingTests: null,
+        keyGrades: null
+      },
+      {
+        id: "majors-and-submajors",
+        category: "التخصصات والفرعيات",
+        title: "التخصصات الرئيسية والتخصصات الفرعية والمسارات",
+        verified: false,
+        sourceNote: "تُضاف وتُحدّث كل تخصص وفرعياته وفق الأدلة الأكاديمية والخطط الدراسية المؤكدة للجهات.",
+        overview: "تصنيف يوضّح الفرق بين التخصص العام والمسارات والتخصصات الفرعية الدقيقة داخل كل مجال حتى يختار الطالب بوضوح.",
+        subtracks: ["المسارات الصحية والهندسية والتقنية", "المسارات الإدارية والمالية والقانونية", "المسارات التربوية والإنسانية واللغوية والتصميمية"],
+        dayInLife: "يوضح «يوم في حياة المتخصص» المهام اليومية الفعلية والأدوات المستخدمة وبيئة العمل في كل تخصص فرعي.",
+        weightedScore: null,
+        qualifyingTests: null,
+        keyGrades: null
+      },
+      {
+        id: "military-colleges",
+        category: "الكليات العسكرية",
+        title: "الكليات العسكرية في المملكة",
+        verified: false,
+        sourceNote: "تُدرج شروط القبول والتخصصات والمواعيد والاختبارات المؤهلة وفق الإعلانات واللوائح الرسمية المعتمدة لكل كلية.",
+        overview: "كليات متخصصة لإعداد وتأهيل الكوادر العسكرية وفق برامج أكاديمية وميدانية وتدريبية معتمدة.",
+        subtracks: ["التخصصات العسكرية والقيادية والتخصصية المعتمدة بكل كلية وفق إعلان القبول الرسمي"],
+        dayInLife: "يجمع بين التدريب العسكري واللياقي والانضباط اليومي والدراسة الأكاديمية أو التخصصية المقررة.",
+        weightedScore: null,
+        qualifyingTests: null,
+        keyGrades: null
+      },
+      {
+        id: "technical-industrial-colleges",
+        category: "الكليات التقنية والصناعية",
+        title: "الكليات التقنية والكليات الصناعية",
+        verified: false,
+        sourceNote: "تُدرج البرامج والتخصصات وشروط القبول المؤكدة من المؤسسة العامة للتدريب التقني والمهني والجهات الصناعية المعنية.",
+        overview: "مسارات تطبيقية وتقنية وصناعية تركز على المهارات العملية والتشغيل والصيانة والإنتاج والتقنية.",
+        subtracks: ["البرامج التقنية والهندسية التطبيقية والصناعية المعتمدة"],
+        dayInLife: "يركز على الورش والمعامل والتطبيق العملي المباشر وتشغيل وصيانة الأنظمة والمعدات.",
+        weightedScore: null,
+        qualifyingTests: null,
+        keyGrades: null
+      },
+      {
+        id: "institutes-and-tracks",
+        category: "المعاهد والمسارات",
+        title: "المعاهد والبرامج التدريبية والمسارات المتخصصة",
+        verified: false,
+        sourceNote: "تُعتمد بيانات كل معهد أو برنامج تدريبي بناءً على نشرات القبول والشروط الرسمية للجهة المقدمة.",
+        overview: "برامج ومعاهد مهنية وتدريبية وتأهيلية توفر مسارات بديلة أو مكملة للانتقال السريع إلى سوق العمل أو مواصلة التعليم.",
+        subtracks: ["البرامج المهنية والتدريبية والتأهيلية المعتمدة في القطاعات المختلفة"],
+        dayInLife: "يغلب عليه التدريب المهني الموجه، اكتساب المهارات التخصصية، والتطبيق العملي المرتبط بمتطلبات الوظيفة.",
+        weightedScore: null,
+        qualifyingTests: null,
+        keyGrades: null
+      }
+    ];
+
+    // اختبار تدرّجي من العام إلى الخاص:
+    // المرحلة 1: تحديد الإطار / المسار العام
+    // المرحلة 2: سؤال تضييق خاص بناءً على اختيار المرحلة 1
+    // المرحلة 3: سؤال تفضيل عملي أخير لحساب الاحتمالات وترتيب النتائج من الأعلى إلى الأقل
+    const stage1Question = {
+      stage: "المرحلة 1 من 3 • تحديد المسار العام",
+      q: "ما الإطار أو المسار العام الذي يشدك أكثر في بداية استكشافك؟",
+      options: [
+        { label: "المسار الجامعي الأكاديمي (صحي، هندسي، تقني، إداري، قانوني، إنساني، أو تصميمي)", branch: "university", weights: { "uni-public-private": 35, "majors-and-submajors": 35, "institutes-and-tracks": 10, "technical-industrial-colleges": 10, "military-colleges": 10 } },
+        { label: "المسار العسكري والانضباط الميداني والتدريبي", branch: "military", weights: { "military-colleges": 50, "technical-industrial-colleges": 15, "uni-public-private": 15, "majors-and-submajors": 10, "institutes-and-tracks": 10 } },
+        { label: "المسار التقني والصناعي والعملي التطبيقي", branch: "technical", weights: { "technical-industrial-colleges": 45, "majors-and-submajors": 25, "institutes-and-tracks": 15, "uni-public-private": 15, "military-colleges": 0 } },
+        { label: "المسارات والمعاهد التدريبية والمهنية المتخصصة", branch: "institute", weights: { "institutes-and-tracks": 45, "technical-industrial-colleges": 25, "majors-and-submajors": 15, "uni-public-private": 15, "military-colleges": 0 } }
+      ]
+    };
+
+    const stage2ByBranch = {
+      university: {
+        stage: "المرحلة 2 من 3 • تضييق التخصص الجامعي والفرعي",
+        q: "داخل المسار الجامعي، أي طبيعة تخصص تفضل التعمق فيها أكثر؟",
+        options: [
+          { label: "تخصصات تحليلية أو تقنية أو هندسية أو صحية مبنية على أسس علمية وتطبيقية", weights: { "majors-and-submajors": 30, "uni-public-private": 25, "technical-industrial-colleges": 10, "institutes-and-tracks": 5, "military-colleges": 0 } },
+          { label: "تخصصات إدارية أو مالية أو قانونية أو إنسانية أو إبداعية", weights: { "majors-and-submajors": 28, "uni-public-private": 27, "institutes-and-tracks": 10, "technical-industrial-colleges": 0, "military-colleges": 0 } }
+        ]
+      },
+      military: {
+        stage: "المرحلة 2 من 3 • تحديد طبيعة المسار العسكري",
+        q: "في المسار العسكري، ما الذي يهمك أكثر في طبيعة الإعداد والعمل؟",
+        options: [
+          { label: "الجمع بين التأهيل العسكري والميداني والتخصص الأكاديمي أو الفني المعتمد", weights: { "military-colleges": 35, "technical-industrial-colleges": 10, "uni-public-private": 10, "majors-and-submajors": 10, "institutes-and-tracks": 5 } },
+          { label: "التركيز العالي على الانضباط واللياقة والعمل الميداني المنظم", weights: { "military-colleges": 40, "institutes-and-tracks": 10, "technical-industrial-colleges": 10, "uni-public-private": 5, "majors-and-submajors": 5 } }
+        ]
+      },
+      technical: {
+        stage: "المرحلة 2 من 3 • تضييق المسار التقني والصناعي",
+        q: "في المجال التقني والصناعي، أي أسلوب عمل يناسبك أكثر؟",
+        options: [
+          { label: "التطبيق العملي المباشر في الورش والمختبرات وتشغيل وصيانة الأنظمة", weights: { "technical-industrial-colleges": 35, "institutes-and-tracks": 15, "majors-and-submajors": 15, "uni-public-private": 5, "military-colleges": 0 } },
+          { label: "الربط بين التخصص الفرعي التطبيقي واحتياجات القطاعات الإنتاجية والصناعية", weights: { "technical-industrial-colleges": 30, "majors-and-submajors": 25, "institutes-and-tracks": 10, "uni-public-private": 5, "military-colleges": 0 } }
+        ]
+      },
+      institute: {
+        stage: "المرحلة 2 من 3 • تضييق المعاهد والمسارات",
+        q: "في المعاهد والبرامج والمسارات، ما الهدف الأقرب لخطتك الحالية؟",
+        options: [
+          { label: "اكتساب مهارات مهنية وتدريبية عملية واضحة في فترة مركزة", weights: { "institutes-and-tracks": 35, "technical-industrial-colleges": 20, "majors-and-submajors": 10, "uni-public-private": 5, "military-colleges": 0 } },
+          { label: "استكشاف مسارات متنوعة والتدرج نحو التخصص الأنسب لقدراتي", weights: { "institutes-and-tracks": 25, "majors-and-submajors": 25, "uni-public-private": 15, "technical-industrial-colleges": 10, "military-colleges": 0 } }
+        ]
+      }
+    };
+
+    const stage3Question = {
+      stage: "المرحلة 3 من 3 • التفضيل النهائي وحساب الاحتمالات",
+      q: "أي أسلوب لتقييم ملاءمة الخيار يهمك أكثر عند اتخاذ القرار؟",
+      options: [
+        { label: "مطابقة ميولي مع «يوم في حياة المتخصص» والتخصصات الفرعية الدقيقة", weights: { "majors-and-submajors": 25, "uni-public-private": 15, "technical-industrial-colleges": 10, "institutes-and-tracks": 10, "military-colleges": 10 } },
+        { label: "مراجعة النسب الموزونة والاختبارات المؤهلة وشروط القبول الرسمية للجهة", weights: { "uni-public-private": 20, "military-colleges": 20, "technical-industrial-colleges": 15, "institutes-and-tracks": 15, "majors-and-submajors": 10 } }
+      ]
+    };
+
+    let activeCategory = "الكل";
+    let step = 0; // 0 = stage1, 1 = stage2, 2 = stage3, 3 = results
+    let selectedBranch = "university";
+    let rawScores = {};
+
+    function initScores() {
+      rawScores = {};
+      encyclopediaItems.forEach((item) => {
+        rawScores[item.id] = 0;
+      });
+    }
+
+    function addWeights(weightsObj) {
+      for (const [id, pts] of Object.entries(weightsObj)) {
+        rawScores[id] = (rawScores[id] || 0) + pts;
+      }
+    }
+
+    function handleAnswer(stageNum, optionIdx) {
+      if (stageNum === 0) {
+        const opt = stage1Question.options[optionIdx];
+        selectedBranch = opt.branch;
+        addWeights(opt.weights);
+        step = 1;
+      } else if (stageNum === 1) {
+        const opt = stage2ByBranch[selectedBranch].options[optionIdx];
+        addWeights(opt.weights);
+        step = 2;
+      } else if (stageNum === 2) {
+        const opt = stage3Question.options[optionIdx];
+        addWeights(opt.weights);
+        step = 3;
+      }
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      initScores();
+      step = 0;
+      selectedBranch = "university";
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById("quizContainer");
+
+      if (step < 3) {
+        const qObj =
+          step === 0
+            ? stage1Question
+            : step === 1
+            ? stage2ByBranch[selectedBranch]
+            : stage3Question;
+
+        container.innerHTML = `
+          <span class="stage-pill">${qObj.stage}</span>
+          <div class="q-title">${qObj.q}</div>
+          <div class="options-grid">
+            ${qObj.options
+              .map(
+                (opt, idx) => `
+                <button class="opt-btn" onclick="handleAnswer(${step}, ${idx})">${opt.label}</button>
+              `
+              )
+              .join("")}
+          </div>
+        `;
+        return;
+      }
+
+      const total = Object.values(rawScores).reduce((sum, v) => sum + v, 0) || 1;
+      const ranked = encyclopediaItems
+        .map((item) => {
+          const prob = Number((((rawScores[item.id] || 0) / total) * 100).toFixed(1));
+          return { ...item, prob };
+        })
+        .sort((a, b) => b.prob - a.prob);
+
+      container.innerHTML = `
+        <span class="stage-pill">النتائج المرتبة من الأعلى نسبة ملاءمة إلى الأقل</span>
+        <h3 style="font-size: 1.25rem; color: var(--gold); margin-bottom: 6px;">احتمالات التوافق حسب إجاباتك التدرّجية</h3>
+        <p style="color: var(--muted); margin-bottom: 18px;">
+          النسب أدناه تعكس احتمالات الملاءمة التقديرية بناءً على تسلسل إجاباتك من العام إلى الخاص.
+        </p>
+        ${ranked
+          .map(
+            (r, index) => `
+            <div class="prob-row">
+              <div class="prob-top">
+                <div>
+                  <span class="tag" style="margin-left: 6px;">#${index + 1}</span>
+                  <strong style="font-size: 1.05rem;">${r.title}</strong>
+                </div>
+                <span class="prob-score">${r.prob}%</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: ${r.prob}%"></div>
+              </div>
+              <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 10px;">${r.overview}</p>
+              <button class="btn btn-outline" onclick="openItemModal('${r.id}')">عرض التفاصيل الكاملة</button>
+            </div>
+          `
+          )
+          .join("")}
+        <div style="margin-top: 16px;">
+          <button class="btn btn-gold" onclick="resetQuiz()">إعادة الاختبار التدرّجي</button>
+        </div>
+      `;
+    }
+
+    function renderFilterBar() {
+      const bar = document.getElementById("filterBar");
+      bar.innerHTML = categories
+        .map(
+          (cat) => `
+          <button class="f-btn ${cat === activeCategory ? "active" : ""}" onclick="setCategory('${cat}')">${cat}</button>
+        `
+        )
+        .join("");
+    }
+
+    function renderCards() {
+      const grid = document.getElementById("cardsGrid");
+      const list =
+        activeCategory === "الكل"
+          ? encyclopediaItems
+          : encyclopediaItems.filter((i) => i.category === activeCategory);
+
+      grid.innerHTML = list
+        .map((item) => {
+          const statusBadge = item.verified
+            ? `<span class="status-verified">مؤكد رسمياً</span>`
+            : `<span class="status-unverified">بانتظار إدخال البيانات الرسمية المؤكدة</span>`;
+
+          return `
+            <article class="card">
+              <div>
+                <div class="meta-line">
+                  <span class="tag">${item.category}</span>
+                  ${statusBadge}
+                </div>
+                <h3>${item.title}</h3>
+                <p>${item.overview}</p>
+                <div class="sub-text">
+                  <strong>المسارات والفرعيات:</strong> ${item.subtracks.join(" • ")}
+                </div>
+              </div>
+              <button class="btn btn-outline" onclick="openItemModal('${item.id}')">فتح التفاصيل والاختبارات والنسب</button>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function openItemModal(id) {
+      const item = encyclopediaItems.find((i) => i.id === id);
+      if (!item) return;
+
+      const unverifiedMsg = "غير مُدرج حالياً لعدم إدخال بيانات رسمية مؤكدة بنسبة 100% (يُمنع التخمين أو العشوائية).";
+
+      document.getElementById("mCategory").textContent = item.category;
+      document.getElementById("mTitle").textContent = item.title;
+      document.getElementById("mOverview").textContent = item.overview;
+      document.getElementById("mSubtracks").textContent = item.subtracks.join("، ");
+      document.getElementById("mDayInLife").textContent = item.dayInLife;
+      document.getElementById("mRequirements").textContent =
+        item.verified && item.weightedScore && item.qualifyingTests && item.keyGrades
+          ? `النسبة الموزونة: ${item.weightedScore} | الاختبارات المؤهلة: ${item.qualifyingTests} | الدرجات المهمة: ${item.keyGrades}`
+          : unverifiedMsg;
+      document.getElementById("mVerification").textContent = item.sourceNote;
+
+      const modal = document.getElementById("detailModal");
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeItemModal() {
+      const modal = document.getElementById("detailModal");
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    function updateWeightedCalc() {
+      const q = Math.max(0, Math.min(100, parseFloat(document.getElementById("inQudrat").value) || 0));
+      const t = Math.max(0, Math.min(100, parseFloat(document.getElementById("inTahsili").value) || 0));
+      const s = Math.max(0, Math.min(100, parseFloat(document.getElementById("inSchool").value) || 0));
+
+      const wq = Math.max(0, parseFloat(document.getElementById("wQudrat").value) || 0);
+      const wt = Math.max(0, parseFloat(document.getElementById("wTahsili").value) || 0);
+      const ws = Math.max(0, parseFloat(document.getElementById("wSchool").value) || 0);
+      const sumW = wq + wt + ws;
+
+      const resEl = document.getElementById("calcResult");
+      const statusEl = document.getElementById("calcStatus");
+
+      if (sumW <= 0) {
+        resEl.textContent = "0.00%";
+        statusEl.textContent = "تنبيه: مجموع الأوزان يساوي 0%";
+        return;
+      }
+
+      const val = (q * wq + t * wt + s * ws) / sumW;
+      resEl.textContent = `${val.toFixed(2)}%`;
+      statusEl.textContent =
+        Math.round(sumW) === 100
+          ? "مجموع الأوزان: 100%"
+          : `مجموع الأوزان المدخلة: ${sumW}% (تمت المعايرة تلقائياً على 100%)`;
+    }
+
+    window.setCategory = function (cat) {
+      activeCategory = cat;
+      renderFilterBar();
+      renderCards();
+    };
+
+    window.handleAnswer = handleAnswer;
+    window.resetQuiz = resetQuiz;
+    window.openItemModal = openItemModal;
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeItemModal);
+    document.getElementById("detailModal").addEventListener("click", (e) => {
+      if (e.target.id === "detailModal") closeItemModal();
+    });
+
+    document.getElementById("recalcBtn").addEventListener("click", updateWeightedCalc);
+    ["inQudrat", "inTahsili", "inSchool", "wQudrat", "wTahsili", "wSchool"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updateWeightedCalc);
+    });
+
+    initScores();
+    renderQuiz();
+    renderFilterBar();
+    renderCards();
+    updateWeightedCalc();
+  </script>
+</body>
+</html>
